@@ -1023,9 +1023,12 @@ label,
     .card-grid,
     .gallery-grid,
     .feature-grid,
-    .timeline,
     .price-grid {
         grid-template-columns: repeat(2, 1fr);
+    }
+
+    .timeline {
+        grid-template-columns: repeat(3, 1fr);
     }
 
     /* Big photos take two columns in the gallery */
@@ -1112,8 +1115,7 @@ label,
         grid-template-columns: repeat(3, 1fr);
     }
 
-    .feature-grid,
-    .timeline {
+    .feature-grid {
         grid-template-columns: repeat(4, 1fr);
     }
 
