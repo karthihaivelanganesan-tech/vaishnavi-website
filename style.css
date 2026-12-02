@@ -833,7 +833,6 @@ tbody tr:nth-of-type(even) {
     border-left: 6px solid #283593;
     border-radius: 12px;
     padding: 22px;
-    margin-bottom: 18px;
 }
 
 .info-card h2 {
@@ -846,65 +845,6 @@ tbody tr:nth-of-type(even) {
 
 .info-card .button-row {
     margin-top: 12px;
-}
-
-.form-card {
-    background-color: #FFFFFF;
-    border: 1px solid #E1E4F0;
-    border-top: 6px solid #FFB300;
-    border-radius: 16px;
-    padding: 28px 22px;
-    box-shadow: 0 10px 30px #DADEEE;
-}
-
-.form-intro {
-    color: #5A607A;
-}
-
-label,
-.form-label {
-    display: block;
-    font-weight: bold;
-    margin: 16px 0 6px;
-}
-
-.form-input {
-    width: 100%;
-    padding: 13px 14px;
-    font-size: 16px;
-    border: 2px solid #E1E4F0;
-    border-radius: 8px;
-    background-color: #F7F8FC;
-}
-
-.form-input:hover {
-    border-color: #C5CAE9;
-}
-
-.choice-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.choice-row .choice {
-    display: inline-block;
-    font-weight: normal;
-    margin: 0;
-    background-color: #F7F8FC;
-    border: 1px solid #E1E4F0;
-    border-radius: 20px;
-    padding: 6px 14px;
-    cursor: pointer;
-}
-
-.choice-row .choice:hover {
-    border-color: #283593;
-}
-
-#submit-button {
-    width: 100%;
-    margin-top: 24px;
 }
 
 /* ---------- Footer ---------- */
@@ -1120,7 +1060,6 @@ label,
     }
 
     .contact-grid {
-        grid-template-columns: 1fr 1.3fr;
-        gap: 40px;
+        grid-template-columns: repeat(3, 1fr);
     }
 }
