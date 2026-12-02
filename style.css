@@ -1,0 +1,1124 @@
+/*
+    Vaishnavi Educational Centre - style.css
+
+    COLOUR PALETTE (colour psychology, Module 2.4)
+        Main colour     Royal indigo    #283593   trust, focus, intelligence
+        Dark indigo                     #1A237E   hover states, dark sections
+        Deep navy                       #11174F   footer
+        Accent colour   Sunflower       #FFB300   energy, optimism, call-to-action buttons
+        Accent hover                    #FFA000
+        Light indigo                    #E8EAF6   tags, icon circles
+        Light yellow                    #FFF4D6   highlights
+        Background      Cool white      #F7F8FC   neutral page background
+        White                           #FFFFFF   cards
+        Text            Ink             #1A1D2E   body text (high contrast)
+        Muted text                      #5A607A
+        Border                          #E1E4F0
+
+    FONTS (Module 2.5)
+        Headings: Poppins (Google Font), fallback Arial, sans-serif
+        Body: Arial, Helvetica, sans-serif
+        Sizes: title 40-46px, subheading 24px, body 16px
+
+    Mobile-first: base styles are for phones (360px).
+    min-width media queries add tablet (768px) and desktop (1024px) styles.
+*/
+
+/* ---------- Reset and base ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #1A1D2E;
+    background-color: #F7F8FC;
+}
+
+h1,
+h2,
+h3 {
+    font-family: "Poppins", Arial, sans-serif;
+    color: #1A1D2E;
+    line-height: 1.25;
+}
+
+h1 {
+    font-size: 40px;
+    margin-bottom: 16px;
+}
+
+h2 {
+    font-size: 24px;
+    margin-bottom: 14px;
+}
+
+h3 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+p {
+    margin-bottom: 12px;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    color: #283593;
+}
+
+::selection {
+    background-color: #FFB300;
+    color: #1A1D2E;
+}
+
+/* Centred box with a max width, used inside every section */
+.centralbox {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section {
+    padding: 64px 0;
+}
+
+.section-white {
+    background-color: #FFFFFF;
+}
+
+.section-head {
+    margin-bottom: 36px;
+}
+
+/* Small label above headings (short text, so capitals are fine) */
+.label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #283593;
+    margin-bottom: 8px;
+}
+
+.label-light {
+    color: #FFB300;
+}
+
+/* Keeps paragraphs at about 40-60 characters per line */
+.intro,
+.hero-text,
+.banner-text {
+    max-width: 540px;
+}
+
+.intro {
+    color: #5A607A;
+}
+
+.caption {
+    font-size: 14px;
+    color: #5A607A;
+    margin-top: 10px;
+    margin-bottom: 0;
+}
+
+.center-row {
+    display: flex;
+    justify-content: center;
+    margin-top: 32px;
+}
+
+/* ---------- Buttons ---------- */
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.button {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 8px;
+    border: 2px solid #283593;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button-large {
+    padding: 16px 30px;
+    font-size: 17px;
+}
+
+.button-yellow {
+    background-color: #FFB300;
+    border-color: #FFB300;
+    color: #1A1D2E;
+}
+
+.button-yellow:hover {
+    background-color: #FFA000;
+    border-color: #FFA000;
+}
+
+.button-indigo {
+    background-color: #283593;
+    color: #FFFFFF;
+}
+
+.button-indigo:hover {
+    background-color: #1A237E;
+    border-color: #1A237E;
+}
+
+.button-outline {
+    background-color: #283593;
+    border-color: #FFFFFF;
+    color: #FFFFFF;
+}
+
+.button-outline:hover {
+    background-color: #FFFFFF;
+    color: #283593;
+}
+
+.button-white {
+    background-color: #FFFFFF;
+    border-color: #FFFFFF;
+    color: #283593;
+}
+
+.button-white:hover {
+    background-color: #E8EAF6;
+    border-color: #E8EAF6;
+}
+
+.button:active {
+    position: relative;
+    top: 1px;
+}
+
+.text-link {
+    font-weight: bold;
+    color: #283593;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #E1E4F0;
+}
+
+.navbar-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 22px;
+    font-weight: bold;
+    color: #283593;
+    text-decoration: none;
+    line-height: 1.1;
+}
+
+/* First letter of the business name in yellow */
+.brand::first-letter {
+    color: #FFB300;
+}
+
+.brand-small {
+    display: block;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    font-weight: normal;
+    color: #5A607A;
+}
+
+.menu-button {
+    background-color: #283593;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Phones: the nav area is hidden until the Menu button is clicked */
+.nav-area {
+    display: none;
+    width: 100%;
+    padding-top: 12px;
+}
+
+.nav-area.show {
+    display: block;
+}
+
+.nav-links {
+    list-style: none;
+}
+
+.nav-links li {
+    border-top: 1px solid #E1E4F0;
+}
+
+.nav-links a {
+    display: block;
+    padding: 12px 4px;
+    color: #1A1D2E;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.nav-links a:hover {
+    color: #283593;
+}
+
+/* Current page */
+.nav-links a.active {
+    color: #283593;
+}
+
+.nav-call {
+    display: block;
+    margin: 8px 0 4px;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+    background-color: #283593;
+    color: #FFFFFF;
+    padding: 56px 0 96px;
+}
+
+.hero h1 {
+    color: #FFFFFF;
+}
+
+.highlight {
+    color: #FFB300;
+}
+
+.pill {
+    display: inline-block;
+    background-color: #1A237E;
+    color: #FFB300;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+
+.hero-text {
+    font-size: 18px;
+    color: #E8EAF6;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 48px;
+    align-items: center;
+}
+
+/* Photo with a yellow block behind it and a badge on top */
+.hero-photo {
+    position: relative;
+    margin-right: 14px;
+    margin-bottom: 14px;
+}
+
+.photo-block {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    right: -14px;
+    bottom: -14px;
+    background-color: #FFB300;
+    border-radius: 16px;
+}
+
+.hero-image {
+    position: relative;
+    border-radius: 16px;
+    border: 4px solid #FFFFFF;
+}
+
+.photo-badge {
+    position: absolute;
+    left: -6px;
+    bottom: -30px;
+    background-color: #FFFFFF;
+    color: #1A1D2E;
+    border-radius: 12px;
+    padding: 12px 18px;
+    border-left: 6px solid #FFB300;
+    box-shadow: 0 8px 20px #0E1442;
+}
+
+.badge-number {
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 26px;
+    font-weight: bold;
+    color: #283593;
+    margin-bottom: 0;
+    line-height: 1.1;
+}
+
+.badge-text {
+    font-size: 13px;
+    color: #5A607A;
+    margin-bottom: 0;
+}
+
+/* ---------- Stats strip (overlaps the hero) ---------- */
+.stats-section {
+    margin-top: -48px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background-color: #FFFFFF;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px #DADEEE;
+}
+
+.stat {
+    padding: 22px 16px;
+    text-align: center;
+    border-bottom: 1px solid #E1E4F0;
+}
+
+.stat:nth-of-type(odd) {
+    border-right: 1px solid #E1E4F0;
+}
+
+.stat-number {
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 28px;
+    font-weight: bold;
+    color: #283593;
+    margin-bottom: 0;
+}
+
+.stat-text {
+    font-size: 14px;
+    color: #5A607A;
+    margin-bottom: 0;
+}
+
+/* ---------- Cards ---------- */
+.card-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.card {
+    background-color: #FFFFFF;
+    border: 1px solid #E1E4F0;
+    border-top: 4px solid #283593;
+    border-radius: 14px;
+    padding: 26px;
+    box-shadow: 0 4px 14px #ECEEF6;
+}
+
+.card:hover {
+    border-top-color: #FFB300;
+    box-shadow: 0 12px 28px #D5DAEE;
+}
+
+.card p {
+    color: #5A607A;
+    margin-bottom: 0;
+}
+
+.card .card-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background-color: #E8EAF6;
+    color: #283593;
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    line-height: 52px;
+    margin-bottom: 16px;
+}
+
+.card:hover .card-icon {
+    background-color: #FFB300;
+    color: #1A1D2E;
+}
+
+/* ---------- Two columns (stack on phones) ---------- */
+.two-columns {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 36px;
+    align-items: center;
+}
+
+.two-columns-top {
+    align-items: start;
+}
+
+.framed-photo {
+    background-color: #FFFFFF;
+    padding: 12px;
+    border-radius: 16px;
+    border: 1px solid #E1E4F0;
+    box-shadow: 0 10px 30px #DADEEE;
+}
+
+.framed-photo img {
+    border-radius: 10px;
+}
+
+/* ---------- Dark "why us" band ---------- */
+.section-dark {
+    background-color: #1A237E;
+    color: #E8EAF6;
+}
+
+.section-dark h2,
+.section-dark h3 {
+    color: #FFFFFF;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.feature {
+    background-color: #283593;
+    border-radius: 14px;
+    padding: 26px;
+    border: 1px solid #3949AB;
+}
+
+.feature:hover {
+    border-color: #FFB300;
+}
+
+.feature-number {
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 30px;
+    font-weight: bold;
+    color: #FFB300;
+    margin-bottom: 6px;
+}
+
+.feature p {
+    margin-bottom: 0;
+}
+
+/* ---------- Slider ---------- */
+.slider {
+    max-width: 860px;
+    margin: 0 auto;
+    background-color: #FFFFFF;
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 10px 30px #DADEEE;
+}
+
+.slider img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.slider-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-top: 12px;
+}
+
+.slider-caption {
+    flex: 1;
+    text-align: center;
+    font-size: 14px;
+    color: #5A607A;
+    margin-bottom: 0;
+}
+
+.slider-button {
+    background-color: #283593;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.slider-button:hover {
+    background-color: #FFB300;
+    color: #1A1D2E;
+}
+
+/* ---------- Call-to-action box ---------- */
+.cta-box {
+    background-color: #FFB300;
+    border-radius: 20px;
+    padding: 36px 24px;
+}
+
+.cta-box p {
+    color: #1A1D2E;
+    margin-bottom: 0;
+}
+
+/* ---------- Page banner (inner pages) ---------- */
+.page-banner {
+    background-color: #283593;
+    color: #E8EAF6;
+    padding: 56px 0;
+    border-bottom: 6px solid #FFB300;
+}
+
+.page-banner h1 {
+    color: #FFFFFF;
+}
+
+.banner-text {
+    font-size: 18px;
+    margin-bottom: 0;
+}
+
+/* ---------- Timeline ---------- */
+.timeline {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+.timeline-item {
+    background-color: #F7F8FC;
+    border-left: 6px solid #FFB300;
+    border-radius: 10px;
+    padding: 18px 22px;
+}
+
+.timeline-item p {
+    margin-bottom: 0;
+}
+
+.timeline-year {
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: #283593;
+}
+
+/* ---------- Teacher cards ---------- */
+.teacher-card {
+    text-align: center;
+}
+
+.card .teacher-initial {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background-color: #283593;
+    color: #FFB300;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 30px;
+    font-weight: bold;
+    line-height: 72px;
+}
+
+.card .teacher-subject {
+    color: #283593;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.card-founder {
+    border: 2px solid #FFB300;
+    border-top: 6px solid #FFB300;
+    background-color: #FFF4D6;
+}
+
+/* ---------- Tags (boards and subjects) ---------- */
+.tag-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+}
+
+.tag-list li {
+    background-color: #283593;
+    color: #FFFFFF;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.tag-list-light li {
+    background-color: #E8EAF6;
+    color: #1A237E;
+}
+
+/* ---------- Table ---------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #FFFFFF;
+    border: 1px solid #E1E4F0;
+}
+
+th,
+td {
+    padding: 14px 12px;
+    text-align: left;
+    border-bottom: 1px solid #E1E4F0;
+}
+
+th {
+    background-color: #283593;
+    color: #FFFFFF;
+}
+
+tbody tr:nth-of-type(even) {
+    background-color: #F7F8FC;
+}
+
+/* ---------- Price cards ---------- */
+.price-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    max-width: 760px;
+}
+
+.price-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E1E4F0;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 4px 14px #ECEEF6;
+}
+
+.price-card-featured {
+    background-color: #283593;
+    border-color: #283593;
+    color: #E8EAF6;
+}
+
+.price-card-featured h3 {
+    color: #FFFFFF;
+}
+
+.price-tag {
+    display: inline-block;
+    background-color: #FFB300;
+    color: #1A1D2E;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+.price {
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 40px;
+    font-weight: bold;
+    color: #283593;
+    margin-bottom: 0;
+}
+
+.price-card-featured .price {
+    color: #FFB300;
+}
+
+.price-note {
+    font-size: 14px;
+    color: #5A607A;
+}
+
+.price-card-featured .price-note {
+    color: #C5CAE9;
+}
+
+.price-list {
+    list-style: none;
+    margin: 16px 0 24px;
+}
+
+.price-list li {
+    padding: 8px 0;
+    border-top: 1px solid #E1E4F0;
+}
+
+.price-card-featured .price-list li {
+    border-top-color: #3949AB;
+}
+
+.note {
+    font-size: 14px;
+    color: #5A607A;
+    margin-top: 20px;
+}
+
+/* ---------- Gallery ---------- */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.gallery-item {
+    background-color: #FFFFFF;
+    border: 1px solid #E1E4F0;
+    border-radius: 14px;
+    padding: 10px;
+    box-shadow: 0 4px 14px #ECEEF6;
+}
+
+.gallery-item:hover {
+    border-color: #FFB300;
+}
+
+.gallery-item img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+/* ---------- Contact ---------- */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+}
+
+.info-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E1E4F0;
+    border-left: 6px solid #283593;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 18px;
+}
+
+.info-card h2 {
+    font-size: 20px;
+}
+
+.info-card p {
+    margin-bottom: 8px;
+}
+
+.info-card .button-row {
+    margin-top: 12px;
+}
+
+.form-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E1E4F0;
+    border-top: 6px solid #FFB300;
+    border-radius: 16px;
+    padding: 28px 22px;
+    box-shadow: 0 10px 30px #DADEEE;
+}
+
+.form-intro {
+    color: #5A607A;
+}
+
+label,
+.form-label {
+    display: block;
+    font-weight: bold;
+    margin: 16px 0 6px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 13px 14px;
+    font-size: 16px;
+    border: 2px solid #E1E4F0;
+    border-radius: 8px;
+    background-color: #F7F8FC;
+}
+
+.form-input:hover {
+    border-color: #C5CAE9;
+}
+
+.choice-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.choice-row .choice {
+    display: inline-block;
+    font-weight: normal;
+    margin: 0;
+    background-color: #F7F8FC;
+    border: 1px solid #E1E4F0;
+    border-radius: 20px;
+    padding: 6px 14px;
+    cursor: pointer;
+}
+
+.choice-row .choice:hover {
+    border-color: #283593;
+}
+
+#submit-button {
+    width: 100%;
+    margin-top: 24px;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+    background-color: #11174F;
+    color: #C5CAE9;
+    padding: 56px 0 24px;
+}
+
+.footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+}
+
+.footer-heading {
+    color: #FFFFFF;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.footer p {
+    margin-bottom: 8px;
+}
+
+.footer a {
+    color: #FFB300;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    color: #FFFFFF;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 8px;
+}
+
+.copyright {
+    max-width: 1100px;
+    margin: 36px auto 0;
+    padding: 20px 20px 60px;
+    border-top: 1px solid #262D6B;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* ---------- Sticky buttons ---------- */
+.whatsapp-button {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 20;
+    background-color: #25D366;
+    color: #FFFFFF;
+    font-weight: bold;
+    padding: 14px 20px;
+    border-radius: 30px;
+    text-decoration: none;
+    box-shadow: 0 6px 16px #8A93B8;
+}
+
+.whatsapp-button:hover {
+    background-color: #1DA851;
+}
+
+.top-button {
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    z-index: 20;
+    display: none;
+    background-color: #283593;
+    color: #FFFFFF;
+    font-weight: bold;
+    padding: 14px 18px;
+    border-radius: 30px;
+    text-decoration: none;
+}
+
+/* script.js adds this class after scrolling down */
+.top-button.visible {
+    display: block;
+}
+
+/* ---------- Tablet: 768px and up ---------- */
+@media (min-width: 768px) {
+    h2 {
+        font-size: 30px;
+    }
+
+    .section {
+        padding: 88px 0;
+    }
+
+    .stats {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .stat {
+        border-bottom: none;
+        border-right: 1px solid #E1E4F0;
+    }
+
+    .stat:nth-of-type(4) {
+        border-right: none;
+    }
+
+    .card-grid,
+    .gallery-grid,
+    .feature-grid,
+    .timeline,
+    .price-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Big photos take two columns in the gallery */
+    .gallery-wide {
+        grid-column: span 2;
+    }
+
+    .cta-box {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 32px;
+        padding: 48px;
+    }
+
+    .cta-box .button-row {
+        margin-top: 0;
+        flex-shrink: 0;
+    }
+
+    .footer-inner {
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+    }
+
+    /* Show the menu in one row and hide the Menu button */
+    .menu-button {
+        display: none;
+    }
+
+    .nav-area {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        width: auto;
+        padding-top: 0;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 22px;
+    }
+
+    .nav-links li {
+        border-top: none;
+    }
+
+    .nav-links a {
+        padding: 6px 0;
+        border-bottom: 3px solid #FFFFFF;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+        border-bottom-color: #FFB300;
+    }
+
+    .nav-call {
+        margin: 0;
+    }
+}
+
+/* ---------- Desktop: 1024px and up ---------- */
+@media (min-width: 1024px) {
+    h1 {
+        font-size: 46px;
+    }
+
+    .hero {
+        padding: 88px 0 128px;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1.1fr 1fr;
+        gap: 64px;
+    }
+
+    .two-columns {
+        grid-template-columns: 1fr 1fr;
+        gap: 64px;
+    }
+
+    .card-grid,
+    .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .feature-grid,
+    .timeline {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr 1.3fr;
+        gap: 40px;
+    }
+}
