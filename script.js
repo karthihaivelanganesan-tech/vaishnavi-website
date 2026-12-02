@@ -1,5 +1,6 @@
 // Vaishnavi Educational Centre - script.js
 // 1. Mobile menu toggle  2. Photo slider  3. Back-to-top button  4. Form button text
+// 5. On phones, keep scrolling into the next page (Home > About > Courses > Gallery > Contact)
 
 // ---------- 1. Mobile menu toggle ----------
 const menuButton = document.getElementById("menu-button");
@@ -82,4 +83,108 @@ if (contactForm !== null) {
     contactForm.addEventListener("submit", function () {
         submitButton.textContent = "Sending...";
     });
+}
+
+// ---------- 5. Keep scrolling to the next page (phones only) ----------
+// When a phone user reaches the bottom of a page, the next page's content
+// is loaded and added underneath, so they can scroll through the whole site.
+const pageOrder = ["index.html", "about.html", "courses.html", "gallery.html", "contact.html"];
+
+if (window.innerWidth <= 700) {
+    // Work out which page we are on (an empty name means the home page)
+    let currentFile = window.location.pathname.split("/").pop();
+    let currentIndex = pageOrder.indexOf(currentFile);
+    if (currentIndex === -1) {
+        currentIndex = 0;
+    }
+    let nextIndex = currentIndex + 1;
+    let loading = false;
+
+    const footer = document.querySelector(".footer");
+    const navLinks = document.querySelectorAll(".nav-links a");
+
+    // An invisible marker just above the footer. When it comes into view, load the next page.
+    const marker = document.createElement("div");
+    footer.before(marker);
+
+    // Highlights the menu link of the page section currently on screen
+    function setActive(fileName) {
+        navLinks.forEach(function (link) {
+            if (link.getAttribute("href") === fileName) {
+                link.classList.add("active");
+            } else {
+                link.classList.remove("active");
+            }
+        });
+    }
+
+    const sectionWatcher = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                setActive(entry.target.dataset.page);
+            }
+        });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+
+    // Mark the page we started on so the menu highlight can switch back to it
+    const firstMain = document.querySelector("main");
+    firstMain.dataset.page = pageOrder[currentIndex];
+    sectionWatcher.observe(firstMain);
+
+    function loadNextPage() {
+        if (loading || nextIndex >= pageOrder.length) {
+            return;
+        }
+        loading = true;
+        const fileName = pageOrder[nextIndex];
+
+        fetch(fileName)
+            .then(function (response) {
+                return response.text();
+            })
+            .then(function (html) {
+                // Turn the text into a page and take only its main content
+                const page = new DOMParser().parseFromString(html, "text/html");
+                const newMain = page.querySelector("main");
+                if (newMain === null) {
+                    return;
+                }
+                newMain.dataset.page = fileName;
+                marker.before(newMain);
+                sectionWatcher.observe(newMain);
+
+                // If the contact form was just added, give it the same button text change
+                const newForm = newMain.querySelector("form");
+                if (newForm !== null) {
+                    const newButton = newForm.querySelector("button[type=submit], button");
+                    newForm.addEventListener("submit", function () {
+                        if (newButton !== null) {
+                            newButton.textContent = "Sending...";
+                        }
+                    });
+                }
+
+                nextIndex = nextIndex + 1;
+            })
+            .catch(function () {
+                // If loading fails, stop trying so the page still works normally
+                nextIndex = pageOrder.length;
+            })
+            .finally(function () {
+                loading = false;
+                // If the marker is still on screen (short page), load the next one too
+                const box = marker.getBoundingClientRect();
+                if (box.top < window.innerHeight + 300) {
+                    loadNextPage();
+                }
+            });
+    }
+
+    const markerWatcher = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) {
+            loadNextPage();
+        }
+    }, { rootMargin: "0px 0px 300px 0px" });
+
+    markerWatcher.observe(marker);
 }
