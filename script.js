@@ -1,6 +1,6 @@
 // Vaishnavi Educational Centre - script.js
 // 1. Mobile menu toggle  2. Photo slider  3. Back-to-top button
-// 5. On phones, keep scrolling into the next page (Home > About > Courses > Gallery > Contact)
+// 4. On phones, keep scrolling into the next page (Home > About > Courses > Gallery > Contact)
 
 // ---------- 1. Mobile menu toggle ----------
 const menuButton = document.getElementById("menu-button");
@@ -71,3 +71,95 @@ window.addEventListener("scroll", function () {
         topButton.classList.remove("visible");
     }
 });
+
+// ---------- 4. Keep scrolling to the next page (phones only) ----------
+// When a phone user reaches the bottom of a page, the next page's content
+// is loaded and added underneath, so they can scroll through the whole site.
+const pageOrder = ["index.html", "about.html", "courses.html", "gallery.html", "contact.html"];
+
+if (window.innerWidth <= 700) {
+    // Work out which page we are on (an empty name means the home page)
+    let currentFile = window.location.pathname.split("/").pop();
+    let currentIndex = pageOrder.indexOf(currentFile);
+    if (currentIndex === -1) {
+        currentIndex = 0;
+    }
+    let nextIndex = currentIndex + 1;
+    let loading = false;
+
+    const footer = document.querySelector(".footer");
+    const navLinks = document.querySelectorAll(".nav-links a");
+
+    // An invisible marker just above the footer. When it comes into view, load the next page.
+    const marker = document.createElement("div");
+    footer.before(marker);
+
+    // Highlights the menu link of the page section currently on screen
+    function setActive(fileName) {
+        navLinks.forEach(function (link) {
+            if (link.getAttribute("href") === fileName) {
+                link.classList.add("active");
+            } else {
+                link.classList.remove("active");
+            }
+        });
+    }
+
+    // Mark the page we started on
+    document.querySelector("main").dataset.page = pageOrder[currentIndex];
+
+    function loadNextPage() {
+        if (loading || nextIndex >= pageOrder.length) {
+            return;
+        }
+        loading = true;
+        const fileName = pageOrder[nextIndex];
+
+        fetch(fileName)
+            .then(function (response) {
+                return response.text();
+            })
+            .then(function (html) {
+                // Turn the text into a page and take only its main content
+                const page = new DOMParser().parseFromString(html, "text/html");
+                const newMain = page.querySelector("main");
+                if (newMain === null) {
+                    return;
+                }
+                newMain.dataset.page = fileName;
+                marker.before(newMain);
+
+                nextIndex = nextIndex + 1;
+            })
+            .catch(function () {
+                // If loading fails, stop trying so the page still works normally
+                nextIndex = pageOrder.length;
+            })
+            .finally(function () {
+                loading = false;
+                // If the marker is still on screen (short page), load the next one too
+                const box = marker.getBoundingClientRect();
+                if (box.top < window.innerHeight + 300) {
+                    loadNextPage();
+                }
+            });
+    }
+
+    // Each time the user scrolls, check if the marker is close to the bottom of the screen
+    window.addEventListener("scroll", function () {
+        const box = marker.getBoundingClientRect();
+        if (box.top < window.innerHeight + 300) {
+            loadNextPage();
+        }
+
+        // Highlight the menu link of the last page section that has reached the middle of the screen
+        const sections = document.querySelectorAll("main");
+        let current = sections[0].dataset.page;
+        sections.forEach(function (section) {
+            if (section.getBoundingClientRect().top < window.innerHeight / 2) {
+                current = section.dataset.page;
+            }
+        });
+        setActive(current);
+    });
+}

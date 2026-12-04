@@ -6,13 +6,10 @@ vaishnavi-website/
     about.html      About Us (story, timeline, teachers)
     courses.html    Courses, timings and fees tables
     gallery.html    Photo gallery
-    contact.html    Contact details, map link, enquiry form
+    contact.html    Address, call/WhatsApp buttons, map link, timings
     style.css       All styles (one external stylesheet, mobile-first)
-    script.js       Menu toggle, photo slider, back-to-top button, form button text
+    script.js       Menu toggle, photo slider, back-to-top button,
+                    and on phones the next page loads below so you can keep scrolling
     images/         All photos in WebP format
-
-Before submitting, replace every [TO REPLACE]:
-    1. The address (footer of all 5 pages + contact.html)
-    2. The Formspree form ID in contact.html
 
 Hosting: GitHub Pages (public repository, main branch, root folder).
